@@ -4,25 +4,97 @@
   <meta charset="UTF-8">
   <title>今日運勢占卜</title>
   <style>
-    body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
-    #result { font-size: 24px; margin: 20px; color: #333; }
-    button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
-    .ad { margin-top: 30px; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+      color: #333;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      background: linear-gradient(45deg, #ff6ec4, #7873f5);
+      background-clip: text;            /* 標準屬性 */
+      -webkit-background-clip: text;    /* Safari/Chrome */
+      color: transparent;               /* 標準方式：背景填充文字 */
+      -webkit-text-fill-color: transparent; /* Safari/Chrome 保險 */
+    }
+
+    #card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      padding: 40px;
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      transition: transform 0.2s;
+    }
+
+    #card:hover {
+      transform: translateY(-5px);
+    }
+
+    #result {
+      font-size: 1.3rem;
+      margin: 20px 0;
+      color: #444;
+      min-height: 40px;
+      opacity: 0;
+      transition: opacity 0.6s ease-in; /* 淡入效果 */
+    }
+
+    #result.show {
+      opacity: 1;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #fff;
+      background: linear-gradient(45deg, #ff6ec4, #7873f5);
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    .ad {
+      margin-top: 30px;
+      padding: 15px;
+      background: #fafafa;
+      border: 2px dashed #ddd;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      color: gray;
+    }
   </style>
 </head>
 <body>
-  <h1>🔮 今日運勢占卜 🔮</h1>
-  <div id="result">點擊按鈕看看你的運勢！</div>
-  <button onclick="getFortune()">開始占卜</button>
+  <div id="card">
+    <h1>🔮 今日運勢占卜 🔮</h1>
+    <div id="result">點擊按鈕看看你的運勢！</div>
+    <button onclick="getFortune()">開始占卜</button>
 
-  <!-- 🔸Google AdSense 廣告區塊🔸 -->
-  <div class="ad">
-    <!-- 將來 Google AdSense 給你的代碼貼在這裡 -->
-    <p style="color: gray;">（這裡將會顯示 Google 廣告）</p>
-    <!-- 範例格式（到時候替換掉 data-ad-client / data-ad-slot 即可）：-->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9407801326999006"
-     crossorigin="anonymous"></script>
-    
+    <!-- 🔸Google AdSense 廣告區塊🔸 -->
+    <div class="ad">
+      <p>（這裡將會顯示 Google 廣告）</p>
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9407801326999006"
+       crossorigin="anonymous"></script>
+    </div>
   </div>
 
   <script>
@@ -37,7 +109,12 @@
 
     function getFortune() {
       const index = Math.floor(Math.random() * fortunes.length);
-      document.getElementById("result").innerText = fortunes[index];
+      const resultEl = document.getElementById("result");
+      resultEl.classList.remove("show"); // reset 動畫
+      setTimeout(() => {
+        resultEl.innerText = fortunes[index];
+        resultEl.classList.add("show");
+      }, 50);
     }
   </script>
 </body>
