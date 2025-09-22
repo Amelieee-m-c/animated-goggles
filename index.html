@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>今日運勢占卜</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+    #result { font-size: 24px; margin: 20px; color: #333; }
+    button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+    .ad { margin-top: 30px; }
+  </style>
+</head>
+<body>
+  <h1>🔮 今日運勢占卜 🔮</h1>
+  <div id="result">點擊按鈕看看你的運勢！</div>
+  <button onclick="getFortune()">開始占卜</button>
+
+  <!-- 🔸Google AdSense 廣告區塊🔸 -->
+  <div class="ad">
+    <!-- 將來 Google AdSense 給你的代碼貼在這裡 -->
+    <p style="color: gray;">（這裡將會顯示 Google 廣告）</p>
+    <!-- 範例格式（到時候替換掉 data-ad-client / data-ad-slot 即可）：-->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9407801326999006"
+     crossorigin="anonymous"></script>
+    
+  </div>
+
+  <script>
+    const fortunes = [
+      "🌞 今天是充滿好運的一天！",
+      "💡 靈感爆發，適合開始新計劃。",
+      "❤️ 小心感情上的誤會，多溝通。",
+      "💰 有意外的小財運，注意身邊機會！",
+      "☕ 需要休息，放鬆一下更有能量。",
+      "🌧 今天可能有點不順，保持耐心。"
+    ];
+
+    function getFortune() {
+      const index = Math.floor(Math.random() * fortunes.length);
+      document.getElementById("result").innerText = fortunes[index];
+    }
+  </script>
+</body>
+</html>
